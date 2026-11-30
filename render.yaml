@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: omnimart-ai
+    runtime: python
+    plan: free
+    rootDir: omnimart-phase1
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: OMNIMART_JWT_SECRET
+        generateValue: true
+      - key: OMNIMART_PAYMENT_MODE
+        value: unconfigured

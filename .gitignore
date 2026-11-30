@@ -1,0 +1,19 @@
+# Python environments and bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Local application databases and runtime files
+*.db
+*.sqlite
+*.sqlite3
+
+# Local evaluation and generated outputs
+_report_render/
+_qa_*/

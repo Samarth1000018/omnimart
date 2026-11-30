@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OmniMart AI · Store camera monitor</title>
+  <link rel="stylesheet" href="smart-checkout/styles.css">
+  <link rel="stylesheet" href="/store-monitor.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <script defer src="/store-monitor.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/smart-checkout/"><span class="brand-mark">O</span><span>OmniMart <b>AI</b><small>STORE CAMERA MONITOR</small></span></a><div class="top-actions"><span id="apiStatus" class="pill muted">Connecting…</span><a class="monitor-back" href="/smart-checkout/">Customer checkout ↗</a></div></header>
+  <main class="monitor-layout">
+    <section class="monitor-main">
+      <div class="monitor-intro"><p class="eyebrow">LIVE STORE VIEW</p><h1>Store camera monitor</h1><p class="subtle">Connect a USB webcam, scan a shopper’s visit QR, and review mapped object detections.</p></div>
+      <section class="card monitor-camera-card">
+        <div class="monitor-controls"><label>Camera<select id="cameraSelect"><option value="">Choose a camera</option></select></label><button id="cameraStart" class="button primary">Start camera</button><button id="modelLoad" class="button secondary">Load AI model</button><label class="qr-toggle"><input id="qrEnabled" type="checkbox" checked> Scan visit QR in camera view</label></div>
+        <p id="cameraStatus" class="subtle monitor-status">Camera is off. Camera processing runs locally in this browser.</p>
+        <div class="monitor-stage"><video id="storeVideo" autoplay muted playsinline></video><canvas id="storeOverlay"></canvas><div id="monitorEmpty" class="monitor-empty"><span>◉</span><b>Live store view appears here</b><small>Allow camera access, then select the fixed store webcam.</small></div><div class="stage-hud"><span id="modelBadge">AI STANDBY</span><span id="objectCount">0 objects</span><span id="qrBadge">QR SCAN ON</span></div></div>
+        <div id="monitorNotice" class="monitor-notice">Show the shopper’s pairing QR to this camera, or paste its code below. Pairing links this camera review to one active visit.</div>
+      </section>
+      <section class="card pair-card"><div><p class="eyebrow">SHOPPER VISIT</p><h2 id="pairedTitle">No visit paired</h2><p id="pairedDescription" class="subtle">Open the shopper checkout and choose “Pair store camera” to display its QR.</p></div><div class="pair-controls"><input id="pairToken" type="text" placeholder="Or paste pairing code" autocomplete="off"><button id="pairButton" class="button primary">Pair visit</button><button id="unpairButton" class="button ghost" hidden>Unpair</button></div></section>
+      <section class="card candidates-card"><div class="section-head"><div><p class="eyebrow">REVIEW BEFORE ADDING</p><h2>Detected items</h2></div><span id="candidateCount" class="count">0</span></div><p class="subtle">Choose an item to send it to the paired shopper’s basket. Store-camera detections are not added automatically.</p><div id="candidateList" class="candidate-list"><div class="candidate-empty">Start the camera and model to find catalog-matched items.</div></div></section>
+    </section>
+    <aside class="card paired-cart"><p class="eyebrow">PAIRED SHOPPER</p><h2>Basket preview</h2><div id="basketSummary" class="basket-summary"><div class="candidate-empty">Pair a visit to see its basket.</div></div><div class="monitor-total"><span>Current total</span><b id="pairedTotal">₹0.00</b></div><p class="secure-note">This screen can add reviewed items to a visit. Payment stays in the shopper checkout.</p></aside>
+  </main>
+  <footer>OmniMart AI <span>·</span> Camera review prototype <span>·</span> No face recognition</footer>
+</body>
+</html>

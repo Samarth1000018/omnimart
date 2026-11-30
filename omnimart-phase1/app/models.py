@@ -49,3 +49,24 @@ class DetectionEvent(Base):
     payload: Mapped[dict] = mapped_column(JSON, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     session: Mapped[CustomerSession] = relationship(back_populates="events")
+
+class PairingCode(Base):
+    """Short-lived hashed bearer code displayed as a visit-pairing QR."""
+    __tablename__ = "pairing_codes"
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    session_id: Mapped[str] = mapped_column(ForeignKey("customer_sessions.id"), index=True)
+    expires_at: Mapped[int] = mapped_column(Integer)
+
+class PaymentAttempt(Base):
+    """Server-side link between a visit and a Razorpay order/payment."""
+    __tablename__ = "payment_attempts"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    session_id: Mapped[str] = mapped_column(ForeignKey("customer_sessions.id"), index=True)
+    provider_order_id: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    provider_payment_id: Mapped[str | None] = mapped_column(String(64), unique=True, nullable=True)
+    amount_paise: Mapped[int] = mapped_column(Integer)
+    currency: Mapped[str] = mapped_column(String(3), default="INR")
+    status: Mapped[str] = mapped_column(String(24), default="created", index=True)
+    payment_method: Mapped[str | None] = mapped_column(String(24), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)

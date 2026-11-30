@@ -3,3 +3,7 @@
 
 .camera-empty[hidden]{display:none}
 
+
+.pairing-button{grid-column:2;border:0;background:transparent;color:#385cff;text-align:left;padding:6px 0 0;font:600 10px 'DM Sans';cursor:pointer}.pairing-button:hover{text-decoration:underline}.monitor-link{color:#c7d2e0;text-decoration:none;font-size:11px}.monitor-link:hover{color:white}
+.payment-result.error{background:#fff1f0;color:#b42318;border:1px solid #ffd7d4}
+
